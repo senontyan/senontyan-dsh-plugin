@@ -35,6 +35,7 @@ window.__ModuleLoader__.load({
         'panel.thinking': '思考',
         'panel.task': '任务',
         'panel.tool': '工具',
+        'panel.context': '上下文注入',
         'panel.empty': '等待本轮步骤…',
         'panel.progress': '进度',
         'panel.elapsed': '已用',
@@ -54,6 +55,7 @@ window.__ModuleLoader__.load({
         'panel.thinking': 'Thinking',
         'panel.task': 'Tasks',
         'panel.tool': 'Tool',
+        'panel.context': 'Context',
         'panel.empty': 'Waiting for this turn’s steps…',
         'panel.progress': 'Progress',
         'panel.elapsed': 'Elapsed',
@@ -174,7 +176,7 @@ window.__ModuleLoader__.load({
       const running = step.status !== 'done'
       return h('div', { className: 'tp-task' + (running ? '' : ' done') },
         h('div', { className: 'tp-task-top' },
-          h('span', { className: 'tp-kind' }, step.kind === 'think' ? t('panel.thinking') : t('panel.tool')),
+          h('span', { className: 'tp-kind' }, step.kind === 'think' ? t('panel.thinking') : step.kind === 'tool' ? t('panel.tool') : t('panel.context')),
           h('span', { className: 'tp-name', title: step.label }, step.label)),
         h('div', { className: 'tp-mini' },
           h('div', { className: 'tp-bar' },
@@ -235,7 +237,7 @@ window.__ModuleLoader__.load({
         const progress = running ? estimateProgress(startedAt, minutes, now) : 100
         return {
           id: step.id, kind: step.kind, label: step.label, running, minutes, elapsed, progress,
-          weight: minutes, color: step.kind === 'think' ? THINKING_COLOR : PALETTE[index % PALETTE.length],
+          weight: minutes, color: step.kind === 'think' ? THINKING_COLOR : step.kind === 'context' ? '#8a8f98' : PALETTE[index % PALETTE.length],
         }
       })
 

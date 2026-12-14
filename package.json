@@ -1,6 +1,6 @@
 {
   "name": "@local/task-progress",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -28,5 +28,15 @@
         "@deepseek-ai/dsh-client-ui-sidebar-right"
       ]
     }
-  }
+  },
+  "license": "MIT",
+  "description": "Right-Sidebar task progress panel for DeepSeek Harness: lists each step of the current turn and drives a time-estimated progress bar per step.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "progress",
+    "sidebar"
+  ],
+  "author": "txmkk"
 }

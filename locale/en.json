@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Task progress",
+    "description": "Lists each step of the current turn (thinking, tool calls, context injections) in the right Sidebar and drives a time-estimated progress bar per step, with overall, thinking and task bars.",
+    "detail": "docs/DETAIL.md"
+  }
+}

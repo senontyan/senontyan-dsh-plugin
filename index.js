@@ -105,6 +105,24 @@ export async function apply(ctx) {
               step.status === 'running' ? { ...step, status: 'done' } : step
             )),
           }
+        case 'user/message': {
+          const source = data && data.source
+          const sourceKind = source && source.kind
+          if (sourceKind === 'user') return state
+          return {
+            ...state,
+            steps: [
+              ...state.steps,
+              {
+                id: 'ctx-' + String(data.id),
+                kind: 'context',
+                label: '上下文注入',
+                status: 'done',
+                step: -1,
+              },
+            ],
+          }
+        }
         default:
           return state
       }
