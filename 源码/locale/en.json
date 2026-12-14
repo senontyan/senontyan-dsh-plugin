@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Task progress",
+    "description": "Adds a right-Sidebar panel with three progress bars — overall, thinking and tasks. It reads the session's todo list and turns it into a 100% weighted plan: every task plus the built-in Thinking item gets a share from its importance and estimated time, with a percentage allocation bar and per-item progress bars.",
+    "detail": "docs/DETAIL.md"
+  }
+}
